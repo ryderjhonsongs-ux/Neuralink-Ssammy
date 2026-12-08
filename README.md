@@ -5,6 +5,16 @@
 
 ---
 
+**INSTALACION / INSTALLATION**
+
+```bash
+pip install Neuralink-Ssammy```
+
+**IMPORTACION / IMPORT**
+
+```python
+import Neuralink as nl```
+
 ## Español (ES)
 
 ### 1. Diagnóstico del motor y arquitectura
@@ -19,7 +29,7 @@ print(nl.info_motor())    # Dict con backend, architecture, lib_path y platform
 
 Si existe motor.c y no hay un binario compilado listo, el paquete intenta compilarlo con -O3 -fPIC -shared y, si no hay compilador o el binario falla, usa el respaldo en NumPy de forma segura.
 
-2. Funciones de activación y derivadas (float64)
+### 2. Funciones de activación y derivadas (float64)
 
 Todas operan sobre arreglos contiguos o secuencias convertibles a float64:
 
@@ -29,7 +39,7 @@ Tangente hiperbólica nl.tanh(x), nl.tanh_act(x) nl.d_tanh(x), nl.d_tangente_hip
 ReLU nl.relu(x), nl.relu_c(x) nl.d_relu(x), nl.d_relu_asm(x)
 Lineal nl.linear(x), nl.lineal(x) nl.d_linear(x), nl.d_lineal(x)
 
-3. Red neuronal, optimizadores y memoria
+### 3. Red neuronal, optimizadores y memoria
 
 ```python
 red = nl.RedNeuronal(
@@ -56,7 +66,7 @@ red.cargar_checkpoint("cp_1")
 salida = red.predecir(X_prueba)
 ```
 
-4. Reglas personalizadas en entrenar_legendario
+### 4. Reglas personalizadas en entrenar_legendario
 
 El método permite inyectar reglas que se evalúan en cada época. Cada regla es un diccionario con: nombre, cada (frecuencia), cooldown, condicion (recibe ctx y devuelve True/False) y accion (recibe (red, ctx) y devuelve una nota).
 
@@ -94,7 +104,7 @@ historial, eventos = red.entrenar_legendario(X, Y, vueltas=5000, reglas=reglas)
 
 English (EN)
 
-1. Engine Diagnostics & Architecture
+### 1. Engine Diagnostics & Architecture
 
 ```python
 import Neuralink as nl
@@ -107,7 +117,7 @@ print(nl.info_motor())    # Dict with backend, architecture, lib_path, and platf
 
 If motor.c is present and no compiled binary is available yet, the package attempts compilation with -O3 -fPIC -shared and safely falls back to NumPy if needed.
 
-2. Activation Functions & Derivatives (float64)
+### 2. Activation Functions & Derivatives (float64)
 
 All operations run on float64 arrays or sequences:
 
@@ -117,7 +127,7 @@ Hyperbolic tangent nl.tanh(x), nl.tanh_act(x) nl.d_tanh(x), nl.d_tangente_hiperb
 ReLU nl.relu(x), nl.relu_c(x) nl.d_relu(x), nl.d_relu_asm(x)
 Linear nl.linear(x), nl.lineal(x) nl.d_linear(x), nl.d_lineal(x)
 
-3. Neural Network, Optimizers & Memory Consolidation
+### 3. Neural Network, Optimizers & Memory Consolidation
 
 ```python
 net = nl.NeuralNetwork(
@@ -144,7 +154,7 @@ net.load_checkpoint("cp_1")
 preds = net.predict(X_test)
 ```
 
-4. Custom Rules in legendary_train
+### 4. Custom Rules in legendary_train
 
 The method allows injecting rules evaluated on each epoch. Each rule is a dictionary with: nombre, cada (frequency), cooldown, condicion (receives ctx, returns True/False), and accion (receives (net, ctx), returns a note).
 
