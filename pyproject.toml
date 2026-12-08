@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Neuralink-Ssammy"
+version = "0.2.0"
+description = "Framework modular de redes neuronales en NumPy puro. Bilingüe (ES/EN), optimizado en C y con soporte para múltiples arquitecturas."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["numpy"]
+authors = [
+    {name = "Samuel Gómez (Sammy)"}
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["Neuralink*"] # ¡Ojo con la mayúscula! Debe coincidir con tu carpeta
+
+[tool.setuptools.package-data]
+Neuralink = ["*.c", "*.so", "*.dll", "README.md"] 
+# Incluimos el README interno, el C y los binarios compilados

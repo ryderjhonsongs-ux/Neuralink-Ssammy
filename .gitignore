@@ -1,0 +1,18 @@
+# Binarios compilados en C (se generan con motor.c)
+*.so
+*.dll
+*.dylib
+*.o
+*.obj
+
+# Empaquetado y distribución de Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
